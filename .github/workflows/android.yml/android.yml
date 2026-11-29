@@ -4,8 +4,6 @@ name: Build DS Amazon Pay APK
 on:
   workflow_dispatch:
   push:
-    paths:
-      - 'DS_AmazonPay_Onboarding_Source.zip'
 
 jobs:
   build:
@@ -27,8 +25,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project
-        run: |
-          unzip -q DS_AmazonPay_Onboarding_Source.zip -d source
+        run: unzip -q DS_AmazonPay_Onboarding_Source.zip -d source
 
       - name: Build APK
         working-directory: source/DS_AmazonPay_Onboarding
